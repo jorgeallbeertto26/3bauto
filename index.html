@@ -158,6 +158,30 @@ section{padding:120px 0;position:relative}
 .brand:hover{color:var(--y);border-color:rgba(255,214,4,.5);transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(255,214,4,.5)}
 @media (max-width:700px){.brow{flex-direction:column;align-items:stretch}.brow .lbl{width:auto;background:none;margin-bottom:10px;padding-left:4%}}
 
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:16px}
+.ph{position:relative;border-radius:var(--r);overflow:hidden;cursor:zoom-in;background:#111;isolation:isolate}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s;filter:saturate(.9) contrast(1.05)}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.85));z-index:1;transition:.4s}
+.ph::before{content:"";position:absolute;inset:12px;border:2px solid var(--y);border-radius:12px;z-index:2;opacity:0;transform:scale(1.06);transition:.45s;pointer-events:none}
+.ph:hover img{transform:scale(1.08);filter:saturate(1.1) contrast(1.1)}
+.ph:hover::before{opacity:1;transform:none}
+.ph figcaption{position:absolute;left:22px;bottom:18px;right:22px;z-index:3;font-family:Anton;font-size:1.3rem;text-transform:uppercase;letter-spacing:.5px}
+.ph figcaption small{display:block;font-family:Inter;font-size:.8rem;text-transform:none;letter-spacing:0;color:#ccc;font-weight:500;max-height:0;overflow:hidden;transition:.4s}
+.ph:hover figcaption small{max-height:40px;margin-top:4px}
+.ph .shine{position:absolute;inset:0;z-index:2;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.18) 50%,transparent 60%);transform:translateX(-120%);pointer-events:none}
+.ph:hover .shine{transition:transform 1s;transform:translateX(120%)}
+.t2{grid-row:span 2}.w2{grid-column:span 2}
+@media (max-width:900px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:180px}.w2{grid-column:span 2}}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.92);display:grid;place-items:center;opacity:0;pointer-events:none;transition:.3s;padding:4%}
+.lb.open{opacity:1;pointer-events:auto}
+.lb img{max-width:100%;max-height:88vh;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.6);transform:scale(.95);transition:.3s}
+.lb.open img{transform:none}
+.lb button{position:absolute;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;width:52px;height:52px;border-radius:50%;font-size:1.5rem;cursor:pointer;transition:.2s}
+.lb button:hover{background:var(--y);color:#000}
+.lb .x{top:22px;right:22px}.lb .pv{left:22px;top:50%}.lb .nx{right:22px;top:50%}
+.slogan{border-left:4px solid var(--y);padding:6px 0 6px 18px;margin-bottom:28px;font-family:Anton;font-size:1.5rem;text-transform:uppercase;line-height:1.2}
+
 /* leilao banner */
 .leilao{padding:0}
 .banner{border-radius:28px;padding:64px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;position:relative;overflow:hidden;
@@ -196,7 +220,7 @@ section{padding:120px 0;position:relative}
 .info .row .ic svg{width:22px;height:22px}
 .info .row small{display:block;color:var(--mut);font-size:.78rem;text-transform:uppercase;letter-spacing:1.5px}
 .info .btn{margin-top:22px;width:100%;justify-content:center}
-.open-now{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:600;margin-top:4px}
+.open-now{display:flex;align-items:center;gap:8px;font-size:.8rem;font-weight:600;margin-top:4px}
 .open-now i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.7);animation:pulse 1.6s infinite}
 .open-now.closed i{background:#ff5a5a;animation:none}
 @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
@@ -204,7 +228,8 @@ section{padding:120px 0;position:relative}
 .map iframe{width:100%;height:100%;min-height:420px;border:0;filter:grayscale(1) invert(.92) contrast(.9)}
 
 /* final cta */
-.final{text-align:center;padding:110px 0}
+.final{text-align:center;padding:150px 0;background:linear-gradient(180deg,var(--bk),rgba(11,11,12,.7) 30%,rgba(11,11,12,.75) 70%,var(--bk)),url(fotos/elevador.jpg) center 70%/cover fixed}
+@media (max-width:900px){.final{background-attachment:scroll}}
 .final h2{font-size:clamp(2.4rem,6vw,4.6rem);margin-bottom:18px}
 .final p{color:var(--mut);margin-bottom:34px}
 
@@ -294,6 +319,7 @@ footer a:hover{color:var(--y)}
     <ul id="menu">
       <li><a href="#servicos">Serviços</a></li>
       <li><a href="#porque">Por que a 3B</a></li>
+      <li><a href="#oficina">A oficina</a></li>
       <li><a href="#marcas">Marcas</a></li>
       <li><a href="#avaliacoes">Avaliações</a></li>
       <li><a href="#contato">Contato</a></li>
@@ -366,6 +392,7 @@ footer a:hover{color:var(--y)}
     <div>
       <span class="tag rv">Por que a 3B</span>
       <h2 class="rv d1">Honestidade e <span class="y">serviço bem feito</span></h2>
+      <div class="slogan rv d2">Prevenção é sempre mais <span class="y">barata</span> que o conserto.</div>
       <p class="rv d2">Aqui você fala direto com quem coloca a mão no seu carro. Explicamos o problema, passamos o orçamento antes e só fazemos o que foi combinado.</p>
       <ul class="checks">
         <li class="rv d2"><span class="ck">✓</span><span><b>Orçamento claro</b> antes de qualquer serviço</span></li>
@@ -391,6 +418,26 @@ footer a:hover{color:var(--y)}
         <g class="needle"><path d="M200 200 L196 70 L200 58 L204 70 Z" fill="#FFD604"/><circle cx="200" cy="200" r="16" fill="#FFD604"/><circle cx="200" cy="200" r="6" fill="#000"/></g>
       </svg>
       <div class="gauge-label"><strong id="spd">0</strong><small>km/h</small><span class="gear-ind" id="gearind">1ª</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="oficina">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="tag">Por dentro da 3B</span>
+      <h2>Conheça a <span class="y">nossa oficina</span></h2>
+      <p>Estrutura de verdade, equipamento profissional e tudo organizado para cuidar bem do seu carro.</p>
+    </div>
+    <div class="gal">
+      <figure class="ph t2 rv d1"><img loading="lazy" src="fotos/fachada.jpg" alt="Nossa fachada"><span class="shine"></span><figcaption>Nossa fachada<small>Rua Ernesto Moreira, 251, Chacrinha</small></figcaption></figure>
+      <figure class="ph t2 rv d2"><img loading="lazy" src="fotos/elevador.jpg" alt="Elevador automotivo"><span class="shine"></span><figcaption>Elevador automotivo<small>Seu carro no alto, com segurança</small></figcaption></figure>
+      <figure class="ph  rv d3"><img loading="lazy" src="fotos/limpeza-bicos.jpg" alt="Limpeza de bicos"><span class="shine"></span><figcaption>Limpeza de bicos<small>Equipamento de ultrassom e teste</small></figcaption></figure>
+      <figure class="ph  rv d4"><img loading="lazy" src="fotos/ferramentas.jpg" alt="Ferramental completo"><span class="shine"></span><figcaption>Ferramental completo<small>Cada ferramenta no seu lugar</small></figcaption></figure>
+      <figure class="ph w2 rv d1"><img loading="lazy" src="fotos/pecas.jpg" alt="Peças e insumos"><span class="shine"></span><figcaption>Peças e insumos<small>Estoque para agilizar o serviço</small></figcaption></figure>
+      <figure class="ph w2 rv d2"><img loading="lazy" src="fotos/carro-oficina.jpg" alt="Mãos à obra"><span class="shine"></span><figcaption>Mãos à obra<small>Nacionais e importados</small></figcaption></figure>
+      <figure class="ph  rv d3"><img loading="lazy" src="fotos/bancada.jpg" alt="Bancada organizada"><span class="shine"></span><figcaption>Bancada organizada<small>Trabalho limpo e caprichado</small></figcaption></figure>
+      <figure class="ph  rv d4"><img loading="lazy" src="fotos/recepcao.jpg" alt="Espaço do cliente"><span class="shine"></span><figcaption>Espaço do cliente<small>Aguarde com conforto</small></figcaption></figure>
     </div>
   </div>
 </section>
@@ -468,6 +515,8 @@ footer a:hover{color:var(--y)}
   </div>
 </footer>
 
+<div class="lb" id="lb"><button class="x" aria-label="Fechar">✕</button><button class="pv" aria-label="Anterior">‹</button><img alt=""><button class="nx" aria-label="Próxima">›</button></div>
+
 <a class="wa-float wa-link" href="#" aria-label="WhatsApp"><span class="wa-tip">Faça seu orçamento!</span><svg><use href="#wa"/></svg></a>
 
 <script>
@@ -499,6 +548,14 @@ for(let i=0;i<=24;i++){const a=(-210+i*10)*Math.PI/180,r1=i%4?140:128,r2=150;
 (function(){const n=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'})),d=n.getDay(),h=n.getHours()+n.getMinutes()/60;
   const open=(d>=1&&d<=5&&h>=8&&h<18)||(d===6&&h>=8&&h<14),el=document.getElementById('open');
   el.querySelector('span').textContent=open?'Aberto agora':'Fechado agora';if(!open)el.classList.add('closed')})();
+
+// lightbox
+(function(){const lb=document.getElementById('lb'),im=lb.querySelector('img'),ph=[...document.querySelectorAll('.ph img')];let k=0;
+  const show=i=>{k=(i+ph.length)%ph.length;im.src=ph[k].src;im.alt=ph[k].alt;lb.classList.add('open')};
+  ph.forEach((p,i)=>p.parentNode.onclick=()=>show(i));
+  lb.querySelector('.x').onclick=()=>lb.classList.remove('open');lb.onclick=e=>{if(e.target===lb)lb.classList.remove('open')};
+  lb.querySelector('.pv').onclick=()=>show(k-1);lb.querySelector('.nx').onclick=()=>show(k+1);
+  addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')lb.classList.remove('open');if(e.key==='ArrowRight')show(k+1);if(e.key==='ArrowLeft')show(k-1)})})();
 
 // gauge numbers
 const gn=document.getElementById('gnums');
